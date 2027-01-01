@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CombatX | Art of MMA &amp; Fitness</title>
-  <!-- Exo 2 (logo wordmark style) & Barlow Condensed (main headings style) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet" />
@@ -126,7 +125,7 @@
       padding-left: 22px;
     }
 
-    /* ===== Hero Section (Left-Aligned Brand + Video Background) ===== */
+    /* ===== Hero Section ===== */
     .hero {
       position: relative;
       height: 100vh;
@@ -264,7 +263,7 @@
       transform: translateX(0);
     }
 
-    /* ===== Section 2: Programs (Faded Collage Left + Clear Text Right) ===== */
+    /* ===== Section 2: Programs ===== */
     .programs {
       display: flex;
       align-items: center;
@@ -368,6 +367,11 @@
       margin: 0 auto;
     }
 
+    /* Hide photos after the first 4 when minimised */
+    .gallery-grid.collapsed .gallery-item:nth-child(n+5) {
+      display: none !important;
+    }
+
     .gallery-item {
       position: relative;
       aspect-ratio: 4 / 5;
@@ -395,6 +399,45 @@
 
     .gallery-item:hover img {
       transform: scale(1.06);
+    }
+
+    /* Minimise / Maximise Button */
+    .gallery-toggle-wrap {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .gallery-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      background-color: transparent;
+      color: var(--text-white);
+      border: 1.5px solid var(--accent-red);
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .gallery-toggle-btn:hover {
+      background-color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+
+    .gallery-toggle-btn .arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-toggle-btn.expanded .arrow {
+      transform: rotate(180deg);
     }
 
     /* ===== Lightbox Overlay (Swipe Left/Right) ===== */
@@ -425,7 +468,6 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       user-select: none;
       -webkit-user-drag: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     .lightbox-btn {
@@ -465,13 +507,8 @@
       font-size: 1.8rem;
     }
 
-    .lightbox-prev {
-      left: 20px;
-    }
-
-    .lightbox-next {
-      right: 20px;
-    }
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
 
     .lightbox-counter {
       position: absolute;
@@ -501,9 +538,7 @@
       margin: 0 auto;
     }
 
-    .visit-info {
-      flex: 1 1 45%;
-    }
+    .visit-info { flex: 1 1 45%; }
 
     .trial-heading {
       font-family: var(--font-display);
@@ -517,9 +552,7 @@
       color: var(--text-white);
     }
 
-    .trial-heading span {
-      color: var(--accent-red);
-    }
+    .trial-heading span { color: var(--accent-red); }
 
     .phone-link {
       display: inline-block;
@@ -583,24 +616,13 @@
 
     /* ===== Responsive Design ===== */
     @media (max-width: 900px) {
-      .navbar {
-        padding: 12px 5%;
-      }
-
-      .logo-link img {
-        height: 54px;
-      }
-
-      .nav-links {
-        gap: 16px;
-      }
-
-      .programs,
-      .visit-container {
+      .navbar { padding: 12px 5%; }
+      .logo-link img { height: 54px; }
+      .nav-links { gap: 16px; }
+      .programs, .visit-container {
         flex-direction: column;
         text-align: center;
       }
-
       .programs-text h2 {
         border-left: none;
         border-bottom: 3px solid var(--accent-red);
@@ -608,28 +630,14 @@
         padding-bottom: 10px;
         display: inline-block;
       }
-
-      .visit-address {
-        margin: 0 auto;
-      }
+      .visit-address { margin: 0 auto; }
     }
 
     @media (max-width: 560px) {
-      .logo-link img {
-        height: 48px;
-      }
-
-      .nav-links a {
-        font-size: 0.8rem;
-      }
-
-      .lightbox-prev {
-        left: 10px;
-      }
-
-      .lightbox-next {
-        right: 10px;
-      }
+      .logo-link img { height: 48px; }
+      .nav-links a { font-size: 0.8rem; }
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
     }
   </style>
 </head>
@@ -660,11 +668,10 @@
     </nav>
   </header>
 
-  <!-- Hero Section (Video Background + Left-Aligned Brand) -->
+  <!-- Hero Section -->
   <section id="home" class="hero">
     <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="image_a92eb6.png">
       <source src="hero-video.mp4" type="video/mp4" />
-      Your browser does not support the video tag.
     </video>
     <div class="hero-content">
       <h1 class="hero-brand">COMBAT<span class="logo-x">X</span></h1>
@@ -693,7 +700,8 @@
   <section id="gallery" class="gallery-section">
     <h2 class="gallery-heading">Inside <span>CombatX</span></h2>
     <p class="gallery-sub">Click any photo to view full screen &amp; swipe left or right</p>
-    <div class="gallery-grid">
+
+    <div id="galleryGrid" class="gallery-grid collapsed">
       <div class="gallery-item" data-index="0">
         <img src="image_72a9f8.jpg" alt="CombatX Octagon Cage and Training Area" />
       </div>
@@ -706,6 +714,34 @@
       <div class="gallery-item" data-index="3">
         <img src="image_72a23e.jpg" alt="CombatX Heavy Bag Training Session" />
       </div>
+      <div class="gallery-item" data-index="4">
+        <img src="image_7238a2.png" alt="CombatX Sparring and Glove Touch Moments" />
+      </div>
+      <div class="gallery-item" data-index="5">
+        <img src="image_7238a0.jpg" alt="CombatX Main Training Floor and Hexagon Lights" />
+      </div>
+      <div class="gallery-item" data-index="6">
+        <img src="image_72389f.jpg" alt="CombatX Octagon Cage and Conditioning Area" />
+      </div>
+      <div class="gallery-item" data-index="7">
+        <img src="image_723888.jpg" alt="CombatX Xpeed Heavy Bag Zone" />
+      </div>
+      <div class="gallery-item" data-index="8">
+        <img src="image_723886.jpg" alt="CombatX Live Cage Sparring Session" />
+      </div>
+      <div class="gallery-item" data-index="9">
+        <img src="image_7234a6.png" alt="CombatX Xpeed Wrecking Ball Punching Bags" />
+      </div>
+      <div class="gallery-item" data-index="10">
+        <img src="image_7234a2.jpg" alt="CombatX Mat Area and Stretching Session" />
+      </div>
+    </div>
+
+    <div class="gallery-toggle-wrap">
+      <button id="galleryToggle" class="gallery-toggle-btn" type="button">
+        <span id="galleryToggleText">View All Photos</span>
+        <span class="arrow">&#9662;</span>
+      </button>
     </div>
   </section>
 
@@ -715,7 +751,7 @@
     <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous">&#10094;</button>
     <img id="lightboxImg" class="lightbox-img" src="" alt="Gallery Preview" />
     <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next">&#10095;</button>
-    <div id="lightboxCounter" class="lightbox-counter">1 / 4</div>
+    <div id="lightboxCounter" class="lightbox-counter">1 / 11</div>
   </div>
 
   <!-- Trial & Visit Section -->
@@ -739,15 +775,13 @@
     &copy; 2027 CombatX. All rights reserved.
   </footer>
 
-  <!-- Scripts: Video Autoplay, Scroll Reveal & Gallery Lightbox Swipe -->
+  <!-- Scripts -->
   <script>
     // Video Autoplay Fallback
     const heroVideo = document.getElementById('heroVideo');
     if (heroVideo) {
       heroVideo.muted = true;
-      heroVideo.play().catch((err) => {
-        console.log('Video playback issue:', err);
-      });
+      heroVideo.play().catch((err) => console.log('Video playback issue:', err));
     }
 
     // Scroll Reveal Animations
@@ -761,6 +795,28 @@
       });
     }, { threshold: 0.2 });
     revealItems.forEach((el) => observer.observe(el));
+
+    // Gallery Minimise / Maximise Toggle
+    const galleryGrid = document.getElementById('galleryGrid');
+    const galleryToggle = document.getElementById('galleryToggle');
+    const galleryToggleText = document.getElementById('galleryToggleText');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    function updateGalleryView(collapsed) {
+      galleryGrid.classList.toggle('collapsed', collapsed);
+      galleryToggle.classList.toggle('expanded', !collapsed);
+      galleryToggleText.textContent = collapsed ? 'View All Photos' : 'Show Less';
+      galleryItems.forEach((item, index) => {
+        item.style.display = (collapsed && index >= 4) ? 'none' : '';
+      });
+    }
+
+    updateGalleryView(true);
+
+    galleryToggle.addEventListener('click', () => {
+      const shouldCollapse = !galleryGrid.classList.contains('collapsed');
+      updateGalleryView(shouldCollapse);
+    });
 
     // Gallery Lightbox & Swipe Support
     const galleryImages = Array.from(document.querySelectorAll('.gallery-item img'));
@@ -806,26 +862,15 @@
       updateLightbox();
     }
 
-    document.querySelectorAll('.gallery-item').forEach((item, idx) => {
+    galleryItems.forEach((item, idx) => {
       item.addEventListener('click', () => openLightbox(idx));
     });
 
     lightboxClose.addEventListener('click', closeLightbox);
-    lightboxNext.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showNext();
-    });
-    lightboxPrev.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showPrev();
-    });
+    lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+    lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
-    // Close when clicking the dark backdrop
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    // Keyboard navigation
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
       if (e.key === 'Escape') closeLightbox();
@@ -833,7 +878,6 @@
       if (e.key === 'ArrowLeft') showPrev();
     });
 
-    // Touch swipe left/right
     lightbox.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
@@ -842,8 +886,8 @@
       touchEndX = e.changedTouches[0].screenX;
       const diff = touchEndX - touchStartX;
       if (Math.abs(diff) > 40) {
-        if (diff < 0) showNext(); // Swipe left -> next image
-        else showPrev();          // Swipe right -> previous image
+        if (diff < 0) showNext();
+        else showPrev();
       }
     }, { passive: true });
   </script>
