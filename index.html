@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CombatX | Art of MMA &amp; Fitness</title>
+  <!-- Exo 2 (logo wordmark style) & Barlow Condensed (main headings style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== Global Reset & Theme ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-black: #000000;
+      --bg-surface: #0b0b0b;
+      --accent-red: #e50914;
+      --accent-red-hover: #ff1e27;
+      --text-white: #ffffff;
+      --text-muted: #c7c7c7;
+      --font-logo: 'Exo 2', 'Impact', sans-serif;
+      --font-display: 'Barlow Condensed', 'Impact', 'Arial Narrow', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== Top Navigation Bar ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 6%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo-link img {
+      height: 64px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links > li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-white);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 4px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-red);
+    }
+
+    /* Submenu Dropdown */
+    .dropdown-menu {
+      list-style: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 190px;
+      background-color: #0d0d0d;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 2px solid var(--accent-red);
+      border-radius: 0 0 6px 6px;
+      padding: 6px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .has-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu li a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-white);
+      transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      padding-left: 22px;
+    }
+
+    /* ===== Hero Section (Left-Aligned Brand + Video Background) ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 580px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0 6%;
+      overflow: hidden;
+      background-color: var(--bg-black);
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      opacity: 0.42;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.25) 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 25%, transparent 72%, #000000 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-brand {
+      font-family: var(--font-logo);
+      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeInUp 0.9s ease-out 0.1s forwards;
+    }
+
+    .hero-brand .logo-x {
+      color: var(--accent-red);
+      display: inline-block;
+      transform: scale(1.12);
+      margin-left: 2px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3vw, 2.3rem);
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      margin-top: 10px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeInUp 0.9s ease-out 0.25s forwards;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 14px 36px;
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border-radius: 12px; /* Curved edges */
+      box-shadow: 0 8px 26px rgba(229, 9, 20, 0.45);
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeInUp 0.9s ease-out 0.4s forwards;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero-cta:hover {
+      background-color: var(--accent-red-hover);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== Scroll-Reveal Animations ===== */
+    .slide-from-left {
+      opacity: 0;
+      transform: translateX(-70px);
+      transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide-from-right {
+      opacity: 0;
+      transform: translateX(70px);
+      transition: opacity 0.9s ease-out 0.12s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    }
+
+    .slide-from-left.in-view,
+    .slide-from-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ===== Section 2: Programs (Faded Collage Left + Clear Text Right) ===== */
+    .programs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 100px 6%;
+      background-color: var(--bg-black);
+      overflow-x: hidden;
+    }
+
+    .programs-image-wrap {
+      flex: 1 1 52%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .programs-image-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at center, #000 55%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 85% at center, #000 55%, transparent 100%);
+    }
+
+    .programs-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 60px 35px #000000;
+    }
+
+    .programs-text {
+      flex: 1 1 48%;
+      padding: 20px 10px;
+    }
+
+    .programs-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 4.8vw, 4rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+      color: var(--text-white);
+      border-left: 4px solid var(--accent-red);
+      padding-left: 18px;
+    }
+
+    .discipline-line {
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      font-weight: 600;
+      color: var(--text-white);
+      letter-spacing: 0.04em;
+      margin-top: 10px;
+    }
+
+    .discipline-line .dot {
+      color: var(--accent-red);
+      margin: 0 8px;
+    }
+
+    /* ===== Section 3: Free Trial & Location / Map ===== */
+    .visit-section {
+      padding: 90px 6% 110px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      overflow-x: hidden;
+    }
+
+    .visit-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .visit-info {
+      flex: 1 1 45%;
+    }
+
+    .trial-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      color: var(--text-white);
+    }
+
+    .trial-heading span {
+      color: var(--accent-red);
+    }
+
+    .phone-link {
+      display: inline-block;
+      margin: 12px 0 28px;
+      padding: 12px 26px;
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border-radius: 10px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .phone-link:hover {
+      background-color: var(--accent-red-hover);
+      transform: translateY(-2px);
+    }
+
+    .visit-heading {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+      color: var(--text-white);
+    }
+
+    .visit-address {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 440px;
+    }
+
+    .visit-map {
+      flex: 1 1 55%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(229, 9, 20, 0.55);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .visit-map img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 24px 6%;
+      background-color: var(--bg-black);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ===== Responsive Design ===== */
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 12px 5%;
+      }
+
+      .logo-link img {
+        height: 54px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .programs,
+      .visit-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .programs-text h2 {
+        border-left: none;
+        border-bottom: 3px solid var(--accent-red);
+        padding-left: 0;
+        padding-bottom: 10px;
+        display: inline-block;
+      }
+
+      .visit-address {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .logo-link img {
+        height: 48px;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <a href="#home" class="logo-link">
+      <img src="image_a92e72.png" alt="CombatX Logo" />
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li class="has-dropdown">
+          <a href="#programs">Programs &#9662;</a>
+          <ul class="dropdown-menu">
+            <li><a href="#programs">MMA</a></li>
+            <li><a href="#programs">Boxing</a></li>
+            <li><a href="#programs">Muay Thai</a></li>
+            <li><a href="#programs">Kick Boxing</a></li>
+            <li><a href="#programs">Grappling</a></li>
+            <li><a href="#programs">Self Defence</a></li>
+          </ul>
+        </li>
+        <li><a href="#visit">Book Trial</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section (Video Background + Left-Aligned Brand) -->
+  <section id="home" class="hero">
+    <!-- Replace "hero-video.mp4" with your video filename -->
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="image_a92eb6.png">
+      <source src="hero-video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="hero-content">
+      <h1 class="hero-brand">COMBAT<span class="logo-x">X</span></h1>
+      <p class="hero-subtitle">MMA GYM, AASHIYANA, LUCKNOW</p>
+      <a href="#visit" class="hero-cta">Book Free Trial</a>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs" class="programs">
+    <div class="programs-image-wrap slide-from-left">
+      <img src="image_a91ef8.png" alt="Train Harder, Fight Fear, Discipline Builds Champions" />
+    </div>
+    <div class="programs-text slide-from-right">
+      <h2>Art of MMA and Fitness</h2>
+      <p class="discipline-line">
+        MMA <span class="dot">&bull;</span> Boxing <span class="dot">&bull;</span> Muay thai
+      </p>
+      <p class="discipline-line">
+        Kick boxing <span class="dot">&bull;</span> Grappling <span class="dot">&bull;</span> Self defence
+      </p>
+    </div>
+  </section>
+
+  <!-- Trial & Visit Section -->
+  <section id="visit" class="visit-section">
+    <div class="visit-container">
+      <div class="visit-info slide-from-left">
+        <h2 class="trial-heading">Book your <span>free trial class</span> now</h2>
+        <a href="tel:8112910370" class="phone-link">&#9742; 8112910370</a>
+        <h3 class="visit-heading">Visit the CombatX Now.</h3>
+        <p class="visit-address">
+          ABR tower, near Aashiyana Chauraha, Sector H, LDA Colony, Lucknow, Uttar Pradesh 226012
+        </p>
+      </div>
+      <div class="visit-map slide-from-right">
+        <!-- Replace with a Google Maps <iframe> embed later for a live minimap -->
+        <img src="image_a8c120.jpg" alt="CombatX Location Map - Aashiyana Chauraha, Lucknow" />
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2027 CombatX. All rights reserved.
+  </footer>
+
+  <!-- Scroll Reveal & Video Autoplay Script -->
+  <script>
+    const heroVideo = document.getElementById('heroVideo');
+    if (heroVideo) {
+      heroVideo.muted = true;
+      heroVideo.play().catch((err) => {
+        console.log('Video playback issue:', err);
+      });
+    }
+
+    const revealItems = document.querySelectorAll('.slide-from-left, .slide-from-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    revealItems.forEach((el) => observer.observe(el));
+  </script>
+
+</body>
+</html>
