@@ -151,7 +151,7 @@
       height: auto;
       transform: translate(-50%, -50%);
       object-fit: cover;
-      opacity: 0.42;
+      opacity: 0.90;
       z-index: 0;
       pointer-events: none;
     }
@@ -161,8 +161,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.25) 100%),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 25%, transparent 72%, #000000 100%);
+        linear-gradient(to right, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.1) 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, transparent 25%, transparent 78%, #000000 100%);
       z-index: 1;
     }
 
@@ -225,7 +225,7 @@
       font-style: italic;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      border-radius: 12px; /* Curved edges */
+      border-radius: 12px;
       box-shadow: 0 8px 26px rgba(229, 9, 20, 0.45);
       opacity: 0;
       transform: translateY(18px);
@@ -330,7 +330,161 @@
       margin: 0 8px;
     }
 
-    /* ===== Section 3: Free Trial & Location / Map ===== */
+    /* ===== Section 3: Gallery ===== */
+    .gallery-section {
+      padding: 90px 6%;
+      background-color: var(--bg-black);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gallery-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--text-white);
+    }
+
+    .gallery-heading span {
+      color: var(--accent-red);
+    }
+
+    .gallery-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 40px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      background-color: #111;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-red);
+      box-shadow: 0 10px 30px rgba(229, 9, 20, 0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* ===== Lightbox Overlay (Swipe Left/Right) ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      touch-action: pan-y;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-btn {
+      position: absolute;
+      background: rgba(20, 20, 20, 0.75);
+      color: var(--text-white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lightbox-btn:hover {
+      background-color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    .lightbox-close {
+      top: 20px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 58px;
+      border-radius: 8px;
+      font-size: 1.8rem;
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== Section 4: Free Trial & Location / Map ===== */
     .visit-section {
       padding: 90px 6% 110px;
       background-color: var(--bg-surface);
@@ -468,6 +622,14 @@
       .nav-links a {
         font-size: 0.8rem;
       }
+
+      .lightbox-prev {
+        left: 10px;
+      }
+
+      .lightbox-next {
+        right: 10px;
+      }
     }
   </style>
 </head>
@@ -492,15 +654,14 @@
             <li><a href="#programs">Self Defence</a></li>
           </ul>
         </li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#visit">Book Trial</a></li>
-        <li><a href="#visit">Visit Us</a></li>
       </ul>
     </nav>
   </header>
 
   <!-- Hero Section (Video Background + Left-Aligned Brand) -->
   <section id="home" class="hero">
-    <!-- Replace "hero-video.mp4" with your video filename -->
     <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="image_a92eb6.png">
       <source src="hero-video.mp4" type="video/mp4" />
       Your browser does not support the video tag.
@@ -528,6 +689,35 @@
     </div>
   </section>
 
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery-section">
+    <h2 class="gallery-heading">Inside <span>CombatX</span></h2>
+    <p class="gallery-sub">Click any photo to view full screen &amp; swipe left or right</p>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-index="0">
+        <img src="image_72a9f8.jpg" alt="CombatX Octagon Cage and Training Area" />
+      </div>
+      <div class="gallery-item" data-index="1">
+        <img src="image_72a25b.jpg" alt="CombatX MMA Cage Close-up" />
+      </div>
+      <div class="gallery-item" data-index="2">
+        <img src="image_72a259.jpg" alt="CombatX Mat Area and Hexagon Lighting" />
+      </div>
+      <div class="gallery-item" data-index="3">
+        <img src="image_72a23e.jpg" alt="CombatX Heavy Bag Training Session" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Swipeable Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous">&#10094;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Gallery Preview" />
+    <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next">&#10095;</button>
+    <div id="lightboxCounter" class="lightbox-counter">1 / 4</div>
+  </div>
+
   <!-- Trial & Visit Section -->
   <section id="visit" class="visit-section">
     <div class="visit-container">
@@ -540,7 +730,6 @@
         </p>
       </div>
       <div class="visit-map slide-from-right">
-        <!-- Replace with a Google Maps <iframe> embed later for a live minimap -->
         <img src="image_a8c120.jpg" alt="CombatX Location Map - Aashiyana Chauraha, Lucknow" />
       </div>
     </div>
@@ -550,8 +739,9 @@
     &copy; 2027 CombatX. All rights reserved.
   </footer>
 
-  <!-- Scroll Reveal & Video Autoplay Script -->
+  <!-- Scripts: Video Autoplay, Scroll Reveal & Gallery Lightbox Swipe -->
   <script>
+    // Video Autoplay Fallback
     const heroVideo = document.getElementById('heroVideo');
     if (heroVideo) {
       heroVideo.muted = true;
@@ -560,6 +750,7 @@
       });
     }
 
+    // Scroll Reveal Animations
     const revealItems = document.querySelectorAll('.slide-from-left, .slide-from-right');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -569,8 +760,92 @@
         }
       });
     }, { threshold: 0.2 });
-
     revealItems.forEach((el) => observer.observe(el));
+
+    // Gallery Lightbox & Swipe Support
+    const galleryImages = Array.from(document.querySelectorAll('.gallery-item img'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    function updateLightbox() {
+      const target = galleryImages[currentIndex];
+      lightboxImg.src = target.src;
+      lightboxImg.alt = target.alt;
+      lightboxCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % galleryImages.length;
+      updateLightbox();
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+      updateLightbox();
+    }
+
+    document.querySelectorAll('.gallery-item').forEach((item, idx) => {
+      item.addEventListener('click', () => openLightbox(idx));
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showNext();
+    });
+    lightboxPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showPrev();
+    });
+
+    // Close when clicking the dark backdrop
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+    });
+
+    // Touch swipe left/right
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) showNext(); // Swipe left -> next image
+        else showPrev();          // Swipe right -> previous image
+      }
+    }, { passive: true });
   </script>
 
 </body>
